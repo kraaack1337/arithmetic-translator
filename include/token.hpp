@@ -1,0 +1,28 @@
+#pragma once
+#include <cstddef>
+
+enum class TokenType{
+
+    Number,
+    Plus,
+    Minus,
+    Mult,
+    Div,
+    LParen,
+    RParen
+
+};
+
+struct Token{
+
+    TokenType type = TokenType::Number;
+    double value = 0.0;
+    size_t position = 0;
+
+    Token() = default;
+
+    // два вида конструктов для удобства
+    Token(double value, size_t position): value(value), position(position) {}
+    Token(TokenType type, size_t position): type(type), position(position) {}
+    
+};
