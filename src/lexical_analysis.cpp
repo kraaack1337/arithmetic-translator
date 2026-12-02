@@ -165,7 +165,7 @@ void LexAnalysis::analyze(){
 
     if (status == StatusLexAnalysis::ERROR) {
 
-        throw std::runtime_error("Недопустимый символ в токене на позиции " + std::to_string(i));
+        throw std::runtime_error("Bad symbol in " + std::to_string(i));
     }
 }
 
