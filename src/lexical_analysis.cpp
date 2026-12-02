@@ -69,7 +69,7 @@ void LexAnalysis::analyze(){
                     i++;
                 }
 
-                else if (c == ' '){
+                else if (std::isspace(static_cast<unsigned char>(c))){
 
                     i++;
                 }
@@ -94,7 +94,7 @@ void LexAnalysis::analyze(){
                     i++;
                 }
 
-                else if (c == ' ' or
+                else if (std::isspace(static_cast<unsigned char>(c)) or
                          c == '*' or
                          c == '+' or
                          c == '-' or
@@ -138,7 +138,7 @@ void LexAnalysis::analyze(){
                     i++;
                 }
 
-                else if (c == ' ' or
+                else if (std::isspace(static_cast<unsigned char>(c)) or
                          c == '*' or
                          c == '+' or
                          c == '-' or

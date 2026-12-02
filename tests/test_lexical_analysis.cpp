@@ -1,0 +1,89 @@
+#include <gtest/gtest.h>
+#include "lexical_analysis.hpp"
+#include "token.hpp"
+
+TEST(LexAnalysisTest, EmptyAndWhitespaceOnly){
+
+    const std::string expression1 = "    ";
+    const std::string expression2 = "  \t   ";
+
+    LexAnalysis A1(expression1);
+    LexAnalysis A2(expression2);
+
+    EXPECT_TRUE(A1.getTokens().empty());
+    EXPECT_TRUE(A2.getTokens().empty());
+}
+
+TEST(LexAnalysisTest, SingleIntegerAndFloat){
+
+    const std::string expression1 = "12";
+    const std::string expression2 = "123.1";
+
+    LexAnalysis A1(expression1);
+    LexAnalysis A2(expression2);
+
+    EXPECT_EQ(A1.getTokens().front(), Token(12, 0));
+    EXPECT_EQ(A2.getTokens().front(), Token(123.1, 0));
+}
+
+TEST(LexAnalysisTest, BasicExpressionWithoutSpaces) {
+    
+    const std::string expr = "2+3*4-5/2";
+    const std::vector<Token> expected = {
+        Token(2.0, 0),
+        Token(TokenType::Plus, 1),
+        Token(3.0, 2),
+        Token(TokenType::Mult, 3),
+        Token(4.0, 4),
+        Token(TokenType::Minus, 5),
+        Token(5.0, 6),
+        Token(TokenType::Div, 7),
+        Token(2.0, 8)
+    };
+
+    
+    LexAnalysis A1(expr);
+
+    EXPECT_EQ(A1.getTokens(), expected);
+}
+
+TEST(LexAnalysisTest, ComplexExpressionWithSpacesAndParens) {
+
+    const std::string expr = " ( 10.5 + 2.25 ) * 3 ";
+    const std::vector<Token> expected = {
+        Token(TokenType::LParen, 1),
+        Token(10.5, 3),
+        Token(TokenType::Plus, 8),
+        Token(2.25, 10),
+        Token(TokenType::RParen, 15),
+        Token(TokenType::Mult, 17),
+        Token(3.0, 19)
+    };
+
+ 
+    LexAnalysis A1(expr);
+
+    EXPECT_EQ(A1.getTokens(), expected);
+}
+
+
+TEST(LexAnalysisTest, ThrowsOnTrailingDot) {
+    ASSERT_ANY_THROW(LexAnalysis("12."));
+    ASSERT_ANY_THROW(LexAnalysis("12. + 3"));
+}
+
+TEST(LexAnalysisTest, ThrowsOnLeadingDot) {
+    ASSERT_ANY_THROW(LexAnalysis(".5"));
+    ASSERT_ANY_THROW(LexAnalysis("2 + .5"));
+}
+
+TEST(LexAnalysisTest, ThrowsOnMultipleDots) {
+    ASSERT_ANY_THROW(LexAnalysis("12..3"));
+    ASSERT_ANY_THROW(LexAnalysis("1.2.3"));
+}
+
+TEST(LexAnalysisTest, ThrowsOnInvalidCharacters) {
+    ASSERT_ANY_THROW(LexAnalysis("2 + x"));
+    ASSERT_ANY_THROW(LexAnalysis("3 @ 4"));
+    ASSERT_ANY_THROW(LexAnalysis("5,5"));
+}
