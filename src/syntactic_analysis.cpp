@@ -68,7 +68,7 @@ void SynAnalysic::analyze(){
                     status = StatusSynAnalysis::AFTER_NUMBER;
                 }
 
-                if (token.type == TokenType::LParen){
+                else if (token.type == TokenType::LParen){
 
                     status = StatusSynAnalysis::START;
                     paren_count++;

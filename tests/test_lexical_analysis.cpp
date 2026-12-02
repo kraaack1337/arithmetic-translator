@@ -1,6 +1,5 @@
 #include <gtest/gtest.h>
 #include "lexical_analysis.hpp"
-#include "token.hpp"
 
 TEST(LexAnalysisTest, EmptyAndWhitespaceOnly){
 
