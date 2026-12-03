@@ -10,7 +10,7 @@ set(PROJECT_NAME Arithmetic-translator)
 project(${PROJECT_NAME})
 
 
-add_library(Arithmetic-translator-lib STATIC src/evaluator.cpp
+add_library(Arithmetic-translator-lib STATIC src/translator.cpp src/evaluator.cpp
 src/lexical_analysis.cpp src/postfix_converter.cpp src/syntactic_analysis.cpp)
 
 target_include_directories(Arithmetic-translator-lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
