@@ -26,6 +26,6 @@ struct Token{
     Token(TokenType type, size_t position): type(type), position(position) {}
     
     bool operator==(const Token& tok) const{
-        return type == tok.type && value == tok.value && position == tok.position;
+        return type == tok.type && value == tok.value;
     }
 };
