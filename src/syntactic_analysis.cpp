@@ -41,7 +41,8 @@ void SynAnalysic::analyze(){
                 if (token.type == TokenType::Div ||
                     token.type == TokenType::Minus ||
                     token.type == TokenType::Mult ||
-                    token.type == TokenType::Plus) {
+                    token.type == TokenType::Plus ||
+                    token.type == TokenType::Pow) {
 
                         status = StatusSynAnalysis::AFTER_OPERATOR;
                     }
@@ -94,7 +95,8 @@ void SynAnalysic::analyze(){
                 else if (token.type == TokenType::Div ||
                     token.type == TokenType::Minus ||
                     token.type == TokenType::Mult ||
-                    token.type == TokenType::Plus) {
+                    token.type == TokenType::Plus ||
+                    token.type == TokenType::Pow    ) {
 
                         status = StatusSynAnalysis::AFTER_OPERATOR;
                     }

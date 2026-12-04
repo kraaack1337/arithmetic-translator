@@ -11,7 +11,7 @@ TEST(PostfixConverterTest, SingleNumberAndBasicOperation) {
 TEST(PostfixConverterTest, OperatorPrecedence) {
 
     EXPECT_EQ(Postfix_converter(LexAnalysis("10 - 2 * 7").getTokens()).getPostfix(), LexAnalysis("10 2 7 * -").getTokens());
-    EXPECT_EQ(Postfix_converter(LexAnalysis("2 + 3 * 4").getTokens()).getPostfix(), LexAnalysis("2 3 4 * +").getTokens());
+    EXPECT_EQ(Postfix_converter(LexAnalysis("2 + 3 ^ 4").getTokens()).getPostfix(), LexAnalysis("2 3 4 ^ +").getTokens());
 }
 
 TEST(PostfixConverterTest, LeftAssociativity) {

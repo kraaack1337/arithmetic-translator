@@ -25,7 +25,11 @@ int Postfix_converter::getPriority(TokenType type) const{
         case TokenType::Mult:
 
             return 2;
+        
+        case TokenType::Pow:
 
+            return 3;
+        
         default: return -1;
     }
 }
@@ -58,8 +62,9 @@ void Postfix_converter::convert(){
         }
         
         else {
-
-            while (!stack.empty() && getPriority(stack.top().type) >= getPriority(token.type)) {
+            
+            // если пришел слабый оператор, то кидаем в постфикс все операторы сильнее него, а его в стек
+            while (!stack.empty() && getPriority(stack.top().type) >= getPriority(token.type)) { // 
 
                 postfix.push_back(stack.top()); stack.pop();
             }

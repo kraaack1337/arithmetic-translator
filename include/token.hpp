@@ -9,7 +9,8 @@ enum class TokenType{
     Mult,
     Div,
     LParen,
-    RParen
+    RParen,
+    Pow
 
 };
 

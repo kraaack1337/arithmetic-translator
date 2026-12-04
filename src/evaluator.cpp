@@ -2,6 +2,7 @@
 #include "stack.hpp"
 #include "token.hpp"
 #include <stdexcept>
+#include <cmath>
 
 void Evaluator::calculate(){
 
@@ -48,6 +49,12 @@ void Evaluator::calculate(){
                 case TokenType::Mult:
 
                     tmp = first * second;
+
+                    break;
+
+                case TokenType::Pow:
+
+                    tmp = std::pow(first, second);
 
                     break;
 

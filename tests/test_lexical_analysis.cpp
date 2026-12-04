@@ -46,7 +46,7 @@ TEST(LexAnalysisTest, BasicExpressionWithoutSpaces) {
     EXPECT_EQ(A1.getTokens(), expected);
 }
 
-TEST(LexAnalysisTest, ComplexExpressionWithSpacesAndParens) {
+TEST(LexAnalysisTest, ComplexExpressionWithSpacesAndParens1) {
 
     const std::string expr = " ( 10.5 + 2.25 ) * 3 ";
     const std::vector<Token> expected = {
@@ -56,6 +56,25 @@ TEST(LexAnalysisTest, ComplexExpressionWithSpacesAndParens) {
         Token(2.25, 10),
         Token(TokenType::RParen, 15),
         Token(TokenType::Mult, 17),
+        Token(3.0, 19)
+    };
+
+ 
+    LexAnalysis A1(expr);
+
+    EXPECT_EQ(A1.getTokens(), expected);
+}
+
+TEST(LexAnalysisTest, ComplexExpressionWithSpacesAndParens2) {
+
+    const std::string expr = " ( 10.5 + 2.25 ) ^ 3 ";
+    const std::vector<Token> expected = {
+        Token(TokenType::LParen, 1),
+        Token(10.5, 3),
+        Token(TokenType::Plus, 8),
+        Token(2.25, 10),
+        Token(TokenType::RParen, 15),
+        Token(TokenType::Pow, 17),
         Token(3.0, 19)
     };
 

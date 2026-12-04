@@ -22,7 +22,7 @@ int main(){
 
         catch (const std::exception& exc){ 
 
-            std::cerr << "Errror: " << exc.what() << '\n'; //пользуstd::cerr емся полиморфизмом, чтобы выдал нужное исключение, в зависимости от ошибки
+            std::cerr << "Errror: " << exc.what() << '\n';
         }
     }
 

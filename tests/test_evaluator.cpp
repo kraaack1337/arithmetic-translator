@@ -6,6 +6,7 @@
 #include "postfix_converter.hpp"
 #include "syntactic_analysis.hpp"
 #include "token.hpp"
+#include <cmath>
 
 double evalExpr(const std::string& expr) {
 
@@ -23,6 +24,7 @@ TEST(EvaluatorTest, SingleNumberAndBasicOperations) {
     EXPECT_EQ(evalExpr("10 - 4"), 6.0);
     EXPECT_EQ(evalExpr("3 * 5"), 15.0);
     EXPECT_EQ(evalExpr("15 / 2"), 7.5);
+    EXPECT_EQ(evalExpr("2 ^ 9"), 512);
 }
 
 TEST(EvaluatorTest, OperatorPrecedenceAndAssociativity) {
@@ -31,6 +33,7 @@ TEST(EvaluatorTest, OperatorPrecedenceAndAssociativity) {
     EXPECT_EQ(evalExpr("10 - 2 * 7"), -4.0);
     EXPECT_EQ(evalExpr("10 - 3 + 2"), 9.0);
     EXPECT_EQ(evalExpr("8 / 4 * 2"), 4.0);
+    EXPECT_EQ(evalExpr("2 ^ 3 ^ 2"), 64);
 }
 
 TEST(EvaluatorTest, ParenthesesAndNestedExpressions) {
