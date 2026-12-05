@@ -101,7 +101,27 @@ TEST(LexAnalysisTest, ThrowsOnMultipleDots) {
 }
 
 TEST(LexAnalysisTest, ThrowsOnInvalidCharacters) {
-    ASSERT_ANY_THROW(LexAnalysis("2 + x"));
     ASSERT_ANY_THROW(LexAnalysis("3 @ 4"));
     ASSERT_ANY_THROW(LexAnalysis("5,5"));
+}
+
+TEST(LexAnalysisVarsAndConstsTest, RecognizesVariables) {
+    std::vector<Token> tokens = LexAnalysis("x + y_1 * _alpha2 - PI").getTokens();
+
+    ASSERT_EQ(tokens.size(), 7);
+
+    EXPECT_EQ(tokens[0].type, TokenType::Variable);
+    EXPECT_EQ(tokens[0].name, "x");
+    EXPECT_EQ(tokens[2].type, TokenType::Variable);
+    EXPECT_EQ(tokens[2].name, "y_1");
+    EXPECT_EQ(tokens[4].type, TokenType::Variable);
+    EXPECT_EQ(tokens[4].name, "_alpha2");
+    EXPECT_EQ(tokens[6].type, TokenType::Const);
+    EXPECT_EQ(tokens[6].name, "PI");
+}
+
+TEST(LexAnalysisVarsAndConstsTest, ThrowsOnInvalidSymbolInIdentifier) {
+
+    EXPECT_THROW(LexAnalysis("x.y"), std::runtime_error);
+    EXPECT_THROW(LexAnalysis("var@1"), std::runtime_error);
 }

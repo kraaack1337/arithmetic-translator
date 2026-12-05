@@ -12,11 +12,10 @@ void Translator::Magic(){
     std::vector<Token> tokens = LexAnalysis(expression).getTokens();
     SynAnalysis syntax(tokens);
     std::vector<Token> postfix = Postfix_converter(tokens).getPostfix();
-    result = Evaluator(postfix).getResult();
-
+    result = Evaluator(postfix, variables).getResult();
 }
 
-Translator::Translator(const std::string& expr) : expression(expr) {
+Translator::Translator(const std::string& expr, std::unordered_map<std::string, double> variables) : expression(expr), variables(variables) {
 
     Magic();
 }

@@ -3,6 +3,8 @@
 #include "token.hpp"
 #include <stdexcept>
 #include <cmath>
+#include <string>
+#include <unordered_map>
 
 void Evaluator::calculate(){
 
@@ -12,10 +14,22 @@ void Evaluator::calculate(){
 
     for (const auto& token : postfix){
 
-        if (token.type == TokenType::Number){
-            
+        if (token.type == TokenType::Number || token.type == TokenType::Const) {
+
             stack.push(token);
-        } 
+        }
+
+        else if (token.type == TokenType::Variable) {
+
+            auto it = variables.find(token.name);
+
+            if (it == variables.end()) {
+
+                throw std::runtime_error("Unknown variable: " + token.name);
+            }
+
+            stack.push(Token(it->second, token.position));
+        }
 
         else if (token.type == TokenType::UnarMinus || token.type == TokenType::UnarPlus){
 
@@ -95,7 +109,7 @@ void Evaluator::calculate(){
     }
 }
 
-Evaluator::Evaluator(const std::vector<Token>& postfix) : postfix(postfix) {
+Evaluator::Evaluator(const std::vector<Token>& postfix, std::unordered_map<std::string, double> variables) : postfix(postfix), variables(variables) {
     calculate();
 }
 

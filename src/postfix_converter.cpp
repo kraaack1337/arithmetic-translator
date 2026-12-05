@@ -49,7 +49,9 @@ void Postfix_converter::convert(){
 
     for (const auto& token : infix){
 
-        if (token.type == TokenType::Number){
+        if (token.type == TokenType::Number   ||
+            token.type == TokenType::Variable ||
+            token.type == TokenType::Const      ){
 
             postfix.push_back(token);
         }

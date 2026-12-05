@@ -64,3 +64,17 @@ TEST(SynAnalysisTest, UnaryOperatorsInvalid) {
     ASSERT_ANY_THROW(checkSyntax("(+)"));
     ASSERT_ANY_THROW(checkSyntax("(-)"));
 }
+
+TEST(SynAnalysisVarsAndConstsTest, ValidExpressionsWithVarsAndConsts) {
+    EXPECT_NO_THROW(checkSyntax("x"));
+    EXPECT_NO_THROW(checkSyntax("pi"));
+    EXPECT_NO_THROW(checkSyntax("-pi + e * (x - _y1) ^ 2"));
+    EXPECT_NO_THROW(checkSyntax("x ^ -2 + +e"));
+}
+
+TEST(SynAnalysisVarsAndConstsTest, InvalidExpressionsThrowSyntaxError) {
+
+    EXPECT_THROW(checkSyntax("2x"), std::runtime_error);
+    EXPECT_THROW(checkSyntax("2 pi"), std::runtime_error);
+    EXPECT_THROW(checkSyntax("x (y + 1)"), std::runtime_error);
+}

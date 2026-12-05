@@ -1,9 +1,19 @@
 #include "lexical_analysis.hpp"
 #include "token.hpp"
 #include <cstddef>
+#include <numbers>
 #include <stdexcept>
 #include <string>
+#include <unordered_map>
 #include <vector>
+
+const std::unordered_map<std::string, double> Constants = {
+    {"pi", std::numbers::pi},
+    {"e", std::numbers::e},
+    {"PI", std::numbers::pi},
+    {"E", std::numbers::e}
+};
+
 
 LexAnalysis::LexAnalysis(const std::string& expr) : expression(expr) {
 
@@ -33,6 +43,10 @@ void LexAnalysis::analyze(){
                     status = StatusLexAnalysis::INT;
                 }
 
+                else if( (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_'){
+
+                    status = StatusLexAnalysis::IN_WORD;
+                }
                 else if (c == '('){
 
                     tokens.push_back(Token(TokenType::LParen, i));
@@ -102,13 +116,13 @@ void LexAnalysis::analyze(){
                     i++;
                 }
 
-                else if (std::isspace(static_cast<unsigned char>(c)) or
-                         c == '*' or
-                         c == '+' or
-                         c == '-' or
-                         c == '/' or
-                         c == '(' or
-                         c == ')' or
+                else if (std::isspace(static_cast<unsigned char>(c)) ||
+                         c == '*' ||
+                         c == '+' ||
+                         c == '-' ||
+                         c == '/' ||
+                         c == '(' ||
+                         c == ')' ||
                          c == '^' ){
 
                     status = StatusLexAnalysis::START;
@@ -147,17 +161,59 @@ void LexAnalysis::analyze(){
                     i++;
                 }
 
-                else if (std::isspace(static_cast<unsigned char>(c)) or
-                         c == '*' or
-                         c == '+' or
-                         c == '-' or
-                         c == '/' or
-                         c == '(' or
-                         c == ')' or
+                else if (std::isspace(static_cast<unsigned char>(c)) ||
+                         c == '*' ||
+                         c == '+' ||
+                         c == '-' ||
+                         c == '/' ||
+                         c == '(' ||
+                         c == ')' ||
                          c == '^' ){
 
                     status = StatusLexAnalysis::START;
                     tokens.push_back(Token(std::stod(tmp), start_pos));
+                    tmp.clear();
+                }
+
+                else{
+
+                    status = StatusLexAnalysis::ERROR;
+                }
+
+                break;
+
+            case StatusLexAnalysis::IN_WORD:
+
+                if ( (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' || (c >= '0' && c <= '9')){
+
+                    tmp += c;
+                    i++;
+                }
+
+                else if (std::isspace(static_cast<unsigned char>(c)) ||
+                         c == '*' ||
+                         c == '+' ||
+                         c == '-' ||
+                         c == '/' ||
+                         c == '(' ||
+                         c == ')' ||
+                         c == '^' ){
+
+                    status = StatusLexAnalysis::START;
+                    
+                    auto it = Constants.find(tmp);
+
+                    if (it != Constants.end()) {
+
+                        tokens.push_back(Token(TokenType::Const, it->second, tmp, start_pos));
+                        
+                    }
+
+                    else {
+
+                        tokens.push_back(Token(TokenType::Variable, tmp, start_pos)); 
+                    }
+
                     tmp.clear();
                 }
 

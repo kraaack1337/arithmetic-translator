@@ -24,9 +24,11 @@ void SynAnalysis::analyze(){
                     paren_count++;
                 }
 
-                else if (token.type == TokenType::Number){
+                else if (token.type == TokenType::Number   ||
+                         token.type == TokenType::Variable ||
+                         token.type == TokenType::Const      ){
 
-                    status = StatusSynAnalysis::AFTER_NUMBER;
+                    status = StatusSynAnalysis::AFTER_OPERAND;
                 }
 
                 else if (token.type == TokenType::Plus){ // "+?" or "...+(" , то это унарный плюс
@@ -48,7 +50,7 @@ void SynAnalysis::analyze(){
 
                 break;
 
-            case StatusSynAnalysis::AFTER_NUMBER:
+            case StatusSynAnalysis::AFTER_OPERAND:
 
                 if (token.type == TokenType::Div ||
                     token.type == TokenType::Minus ||
@@ -76,9 +78,11 @@ void SynAnalysis::analyze(){
 
             case StatusSynAnalysis::AFTER_OPERATOR:
 
-                if (token.type == TokenType::Number){
+                if (token.type == TokenType::Number   ||
+                    token.type == TokenType::Variable ||
+                    token.type == TokenType::Const      ){
 
-                    status = StatusSynAnalysis::AFTER_NUMBER;
+                    status = StatusSynAnalysis::AFTER_OPERAND;
                 }
 
                 else if (token.type == TokenType::LParen){
@@ -134,9 +138,11 @@ void SynAnalysis::analyze(){
             
             case StatusSynAnalysis::AFTER_UNARY_OPERATOR:
                 
-                if (token.type == TokenType::Number){
+                if (token.type == TokenType::Number   ||
+                    token.type == TokenType::Variable ||
+                    token.type == TokenType::Const      ){
 
-                    status = StatusSynAnalysis::AFTER_NUMBER;
+                    status = StatusSynAnalysis::AFTER_OPERAND;
                 }
 
                 else if (token.type == TokenType::Minus){
@@ -169,7 +175,7 @@ void SynAnalysis::analyze(){
     }
 
     if (status != StatusSynAnalysis::AFTER_RPAREN &&
-        status != StatusSynAnalysis::AFTER_NUMBER ){
+        status != StatusSynAnalysis::AFTER_OPERAND ){
 
         throw std::runtime_error("Syntax error in token " + std::to_string(error_ind));      
     }

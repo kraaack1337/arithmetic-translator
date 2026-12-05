@@ -6,7 +6,7 @@ enum class StatusSynAnalysis{
 
     START,
     AFTER_RPAREN,
-    AFTER_NUMBER,
+    AFTER_OPERAND,
     AFTER_OPERATOR,
     AFTER_UNARY_OPERATOR,
     ERROR

@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 #include <stdexcept>
+#include <unordered_map>
 #include <vector>
 #include "evaluator.hpp"
 #include "lexical_analysis.hpp"
@@ -8,13 +9,13 @@
 #include "token.hpp"
 
 
-double evalExpr(const std::string& expr) {
+double evalExpr(const std::string& expr, const std::unordered_map<std::string, double> variables = {}) {
 
     std::vector<Token> tokens = LexAnalysis(expr).getTokens();
     SynAnalysis syntax(tokens);
     std::vector<Token> postfix = Postfix_converter(tokens).getPostfix();
 
-    return Evaluator(postfix).getResult();
+    return Evaluator(postfix, variables).getResult();
 }
 
 TEST(EvaluatorTest, SingleNumberAndBasicOperations) {
@@ -66,4 +67,28 @@ TEST(EvaluatorTest, UnaryOperatorsWithBinaryAndParens) {
     EXPECT_EQ(evalExpr("2 ^ -3"), 0.125); 
     // -2 ^ -2 = -(2 ^ -2) = -0.25
     EXPECT_EQ(evalExpr("-2 ^ -2"), -0.25);
+}
+
+TEST(EvaluatorTest, BuiltInConstants) {
+
+    EXPECT_DOUBLE_EQ(evalExpr("2 * pi"), 2.0 * std::numbers::pi);
+    EXPECT_DOUBLE_EQ(evalExpr("e ^ 2 - pi"), std::numbers::e * std::numbers::e - std::numbers::pi);
+    EXPECT_DOUBLE_EQ(evalExpr("-pi + +e"), -std::numbers::pi + std::numbers::e);
+}
+
+TEST(EvaluatorTest, VariablesAndErrors) {
+
+    std::unordered_map<std::string, double> vars = {
+        {"x", 3.0},
+        {"y_1", -4.0},
+        {"_r", 2.0}
+    };
+
+    EXPECT_DOUBLE_EQ(evalExpr("x ^ 2 + y_1", vars), 5.0);
+    EXPECT_DOUBLE_EQ(evalExpr("pi * _r ^ 2", vars), std::numbers::pi * 4.0);
+    EXPECT_DOUBLE_EQ(evalExpr("-x * (y_1 + 2)", vars), 6.0);
+    EXPECT_DOUBLE_EQ(evalExpr("a + b * 2", {{"a", 1.5}, {"b", 2.5}}), 6.5);
+
+    EXPECT_THROW(evalExpr("x + 1"), std::runtime_error);
+    EXPECT_THROW(evalExpr("x + y", {{"x", 10.0}}), std::runtime_error);
 }
