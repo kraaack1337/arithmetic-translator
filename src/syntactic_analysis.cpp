@@ -4,7 +4,7 @@
 #include <stdexcept>
 #include <string>
 
-void SynAnalysic::analyze(){
+void SynAnalysis::analyze(){
 
     size_t i = 0; //объявляем тут, а не в for для области видимости
     size_t error_ind = 0;
@@ -27,6 +27,18 @@ void SynAnalysic::analyze(){
                 else if (token.type == TokenType::Number){
 
                     status = StatusSynAnalysis::AFTER_NUMBER;
+                }
+
+                else if (token.type == TokenType::Plus){ // "+?" or "...+(" , то это унарный плюс
+
+                    tokens[i].type = TokenType::UnarPlus; // меняем токен в массиве токенов
+                    status = StatusSynAnalysis::AFTER_UNARY_OPERATOR;
+                }
+
+                else if (token.type == TokenType::Minus){   // "-?" or "...-(" , то это унарный минус
+
+                    tokens[i].type = TokenType::UnarMinus;
+                    status = StatusSynAnalysis::AFTER_UNARY_OPERATOR;
                 }
 
                 else{
@@ -76,6 +88,18 @@ void SynAnalysic::analyze(){
 
                 }
 
+                else if (token.type == TokenType::Plus){ // "op+" , то это унарный плюс
+
+                    tokens[i].type = TokenType::UnarPlus; 
+                    status = StatusSynAnalysis::AFTER_UNARY_OPERATOR;
+                }
+
+                else if (token.type == TokenType::Minus){   // "op-", то это унарный минус
+
+                    tokens[i].type = TokenType::UnarMinus;
+                    status = StatusSynAnalysis::AFTER_UNARY_OPERATOR;
+                }
+                
                 else{
 
                     status = StatusSynAnalysis::ERROR;
@@ -107,6 +131,36 @@ void SynAnalysic::analyze(){
                 }
 
                 break;
+            
+            case StatusSynAnalysis::AFTER_UNARY_OPERATOR:
+                
+                if (token.type == TokenType::Number){
+
+                    status = StatusSynAnalysis::AFTER_NUMBER;
+                }
+
+                else if (token.type == TokenType::Minus){
+
+                    tokens[i].type = TokenType::UnarMinus;
+                }
+
+                else if (token.type == TokenType::Plus){
+                    
+                    tokens[i].type = TokenType::UnarPlus;
+                }
+
+                else if (token.type == TokenType::LParen){
+
+                    status = StatusSynAnalysis::START;
+                    paren_count++;
+                }
+
+                else {
+
+                    status = StatusSynAnalysis::ERROR;
+                }
+
+                break;
 
             default: break;
 
@@ -126,7 +180,7 @@ void SynAnalysic::analyze(){
     }
 }
 
-SynAnalysic::SynAnalysic(const std::vector<Token>& tok) : tokens(tok) {
+SynAnalysis::SynAnalysis(std::vector<Token>& tok) : tokens(tok) {
 
     analyze();
 }

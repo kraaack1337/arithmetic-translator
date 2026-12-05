@@ -10,7 +10,9 @@ enum class TokenType{
     Div,
     LParen,
     RParen,
-    Pow
+    Pow,
+    UnarPlus,
+    UnarMinus
 
 };
 

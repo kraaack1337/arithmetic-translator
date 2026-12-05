@@ -6,12 +6,12 @@
 #include "postfix_converter.hpp"
 #include "syntactic_analysis.hpp"
 #include "token.hpp"
-#include <cmath>
+
 
 double evalExpr(const std::string& expr) {
 
     std::vector<Token> tokens = LexAnalysis(expr).getTokens();
-    SynAnalysic syntax(tokens);
+    SynAnalysis syntax(tokens);
     std::vector<Token> postfix = Postfix_converter(tokens).getPostfix();
 
     return Evaluator(postfix).getResult();
@@ -47,4 +47,23 @@ TEST(EvaluatorTest, ThrowsOnDivisionByZero) {
 
     EXPECT_THROW(evalExpr("5 / 0"), std::runtime_error);
     EXPECT_THROW(evalExpr("10 / (2 + 3 - 5)"), std::runtime_error);
+}
+
+TEST(EvaluatorTest, UnaryOperatorsWithBinaryAndParens) {
+    EXPECT_EQ(evalExpr("3 - -2"), 5.0);
+    EXPECT_EQ(evalExpr("3 + -2"), 1.0);
+    EXPECT_EQ(evalExpr("4 * -3"), -12.0);
+    EXPECT_EQ(evalExpr("-10 / -2"), 5.0);
+    EXPECT_EQ(evalExpr("-(2 + 3)"), -5.0);
+    EXPECT_EQ(evalExpr("-(2 - 5) * -2"), -6.0);
+    EXPECT_EQ(evalExpr("4 * 8 - - - 3"), 29.0);
+    
+    // -3 ^ 2 = -(3 ^ 2) = -9
+    EXPECT_EQ(evalExpr("-3 ^ 2"), -9.0);
+    // (-3) ^ 2 = 9
+    EXPECT_EQ(evalExpr("(-3) ^ 2"), 9.0);
+    // 2 ^ -3 = 2 3 - ^ = 0.125
+    EXPECT_EQ(evalExpr("2 ^ -3"), 0.125); 
+    // -2 ^ -2 = -(2 ^ -2) = -0.25
+    EXPECT_EQ(evalExpr("-2 ^ -2"), -0.25);
 }

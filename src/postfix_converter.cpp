@@ -1,5 +1,6 @@
 #include "postfix_converter.hpp"
 #include "stack.hpp"
+#include "syntactic_analysis.hpp"
 #include "token.hpp"
 
 int Postfix_converter::getPriority(TokenType type) const{
@@ -26,9 +27,17 @@ int Postfix_converter::getPriority(TokenType type) const{
 
             return 2;
         
-        case TokenType::Pow:
+        case TokenType::UnarMinus:
 
             return 3;
+
+        case TokenType::UnarPlus:
+
+            return 3;
+
+        case TokenType::Pow:
+
+            return 4;
         
         default: return -1;
     }
@@ -61,12 +70,23 @@ void Postfix_converter::convert(){
             stack.pop(); // удаляем левую скобку
         }
         
+        
         else {
             
-            // если пришел слабый оператор, то кидаем в постфикс все операторы сильнее него, а его в стек
-            while (!stack.empty() && getPriority(stack.top().type) >= getPriority(token.type)) { // 
+            if (token.type == TokenType::UnarMinus or token.type == TokenType::UnarPlus) {
+
+                while (!stack.empty() && getPriority(stack.top().type) > getPriority(token.type) &&
+                        stack.top().type != TokenType::Pow) { // чтобы 3 ^ -2 ~ 3 2 -u ^
 
                 postfix.push_back(stack.top()); stack.pop();
+            }
+            }
+            else {
+
+                while (!stack.empty() && getPriority(stack.top().type) >= getPriority(token.type)) { // 
+
+                    postfix.push_back(stack.top()); stack.pop();
+                }
             }
 
             stack.push(token);

@@ -15,8 +15,31 @@ void Evaluator::calculate(){
         if (token.type == TokenType::Number){
             
             stack.push(token);
-        }
+        } 
 
+        else if (token.type == TokenType::UnarMinus || token.type == TokenType::UnarPlus){
+
+            
+            tmp = stack.top().value; stack.pop();
+            
+            switch (token.type) {
+
+                case TokenType::UnarMinus:
+
+                    tmp = -tmp;
+
+                    break;
+
+                case TokenType::UnarPlus:
+
+
+                    break;
+
+                default: break;
+            }
+
+            stack.push(Token(tmp, 0));
+        }
         else {
 
             double second = stack.top().value; stack.pop();
@@ -57,7 +80,7 @@ void Evaluator::calculate(){
                     tmp = std::pow(first, second);
 
                     break;
-
+  
                 default: break;
             }
 

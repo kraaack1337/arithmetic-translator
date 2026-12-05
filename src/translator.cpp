@@ -10,7 +10,7 @@
 void Translator::Magic(){
 
     std::vector<Token> tokens = LexAnalysis(expression).getTokens();
-    SynAnalysic syntax(tokens);
+    SynAnalysis syntax(tokens);
     std::vector<Token> postfix = Postfix_converter(tokens).getPostfix();
     result = Evaluator(postfix).getResult();
 
