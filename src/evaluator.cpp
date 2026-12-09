@@ -110,6 +110,7 @@ void Evaluator::calculate(){
 }
 
 Evaluator::Evaluator(const std::vector<Token>& postfix, std::unordered_map<std::string, double> variables) : postfix(postfix), variables(variables) {
+    
     calculate();
 }
 

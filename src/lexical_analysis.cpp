@@ -89,6 +89,12 @@ void LexAnalysis::analyze(){
                     i++;
                 }
 
+                else if (c == '='){
+
+                    tokens.push_back(Token(TokenType::Equals, i));
+                    i++;
+                }
+
                 else if (std::isspace(static_cast<unsigned char>(c))){
 
                     i++;
@@ -123,7 +129,8 @@ void LexAnalysis::analyze(){
                          c == '/' ||
                          c == '(' ||
                          c == ')' ||
-                         c == '^' ){
+                         c == '^' ||
+                         c == '=' ){
 
                     status = StatusLexAnalysis::START;
                     tokens.push_back(Token(std::stod(tmp), start_pos));
@@ -168,7 +175,8 @@ void LexAnalysis::analyze(){
                          c == '/' ||
                          c == '(' ||
                          c == ')' ||
-                         c == '^' ){
+                         c == '^' ||
+                         c == '=' ){
 
                     status = StatusLexAnalysis::START;
                     tokens.push_back(Token(std::stod(tmp), start_pos));
@@ -197,7 +205,8 @@ void LexAnalysis::analyze(){
                          c == '/' ||
                          c == '(' ||
                          c == ')' ||
-                         c == '^' ){
+                         c == '^' ||
+                         c == '=' ){
 
                     status = StatusLexAnalysis::START;
                     

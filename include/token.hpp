@@ -15,6 +15,7 @@ enum class TokenType{
     UnarPlus,
     UnarMinus,
     Variable,
+    Equals,
     Const
 
 };
@@ -29,7 +30,7 @@ struct Token{
 
     Token() = default;
 
-    // два вида конструктов для удобства
+    // 4 вида конструктов для удобства
     Token(double value, size_t position): value(value), position(position) {}
     Token(TokenType type, size_t position): type(type), position(position) {}
     Token(TokenType type, std::string name, size_t position): type(type), name(name), position(position) {}

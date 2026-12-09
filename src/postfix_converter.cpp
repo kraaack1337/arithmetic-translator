@@ -1,6 +1,5 @@
 #include "postfix_converter.hpp"
 #include "stack.hpp"
-#include "syntactic_analysis.hpp"
 #include "token.hpp"
 
 int Postfix_converter::getPriority(TokenType type) const{
