@@ -39,6 +39,7 @@ add_executable(run_tests
     tests/test_syntactic_analysis.cpp
     tests/test_postfix_converter.cpp
     tests/test_evaluator.cpp
+    tests/test_translator.cpp
 )
 
 target_link_libraries(run_tests PRIVATE

@@ -37,6 +37,11 @@ void SynAnalysis::analyze(){
                     status = StatusSynAnalysis::AFTER_UNARY_OPERATOR;
                 }
 
+                else if (token.type == TokenType::Function){
+
+                    status = StatusSynAnalysis::AFTER_FUNC;
+                }
+
                 else if (token.type == TokenType::Minus){   // "-?" or "...-(" , то это унарный минус
 
                     tokens[i].type = TokenType::UnarMinus;
@@ -103,7 +108,12 @@ void SynAnalysis::analyze(){
                     tokens[i].type = TokenType::UnarMinus;
                     status = StatusSynAnalysis::AFTER_UNARY_OPERATOR;
                 }
-                
+
+                else if (token.type == TokenType::Function){
+
+                    status = StatusSynAnalysis::AFTER_FUNC;
+                }
+
                 else{
 
                     status = StatusSynAnalysis::ERROR;
@@ -161,13 +171,30 @@ void SynAnalysis::analyze(){
                     paren_count++;
                 }
 
+                else if (token.type == TokenType::Function){
+
+                    status = StatusSynAnalysis::AFTER_FUNC;
+                }
+
                 else {
 
                     status = StatusSynAnalysis::ERROR;
                 }
 
                 break;
+            
+            case StatusSynAnalysis::AFTER_FUNC:
 
+                if (token.type == TokenType::LParen) {
+
+                    paren_count++;
+                    status = StatusSynAnalysis::START;
+                }
+
+                else {
+
+                    status = StatusSynAnalysis::ERROR;
+                }
             default: break;
 
         }

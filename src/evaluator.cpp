@@ -5,6 +5,36 @@
 #include <cmath>
 #include <string>
 #include <unordered_map>
+#include <functional>
+
+const std::unordered_map<std::string, std::function<double(double)>> MathFunctions = {
+    {"sin",   [](double x) { return std::sin(x); }},
+    {"cos",   [](double x) { return std::cos(x); }},
+    {"tan",   [](double x) { return std::tan(x); }},
+    {"abs",   [](double x) { return std::abs(x); }},
+    {"exp",   [](double x) { return std::exp(x); }},
+    {"atan",  [](double x) { return std::atan(x); }},
+    {"sqrt",  [](double x) {
+        if (x < 0.0) throw std::runtime_error("sqrt domain error");
+        return std::sqrt(x);
+    }},
+    {"ln",    [](double x) {
+        if (x <= 0.0) throw std::runtime_error("ln domain error");
+        return std::log(x);
+    }},
+    {"log10", [](double x) {
+        if (x <= 0.0) throw std::runtime_error("log10 domain error");
+        return std::log10(x);
+    }},
+    {"asin",  [](double x) {
+        if (x < -1.0 || x > 1.0) throw std::runtime_error("asin domain error");
+        return std::asin(x);
+    }},
+    {"acos",  [](double x) {
+        if (x < -1.0 || x > 1.0) throw std::runtime_error("acos domain error");
+        return std::acos(x);
+    }}
+};
 
 void Evaluator::calculate(){
 
@@ -53,6 +83,17 @@ void Evaluator::calculate(){
             }
 
             stack.push(Token(tmp, 0));
+        }
+
+        else if (token.type == TokenType::Function) {
+
+            auto it = MathFunctions.find(token.name);
+
+            
+            tmp = stack.top().value; stack.pop();
+            
+            stack.push(Token((it->second) (tmp), 0));
+            
         }
         else {
 

@@ -16,8 +16,8 @@ enum class TokenType{
     UnarMinus,
     Variable,
     Equals,
-    Const
-
+    Const,
+    Function
 };
 
 struct Token{
@@ -40,3 +40,5 @@ struct Token{
         return type == tok.type && value == tok.value && name == tok.name;
     }
 };
+ 
+

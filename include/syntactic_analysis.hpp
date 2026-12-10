@@ -9,6 +9,7 @@ enum class StatusSynAnalysis{
     AFTER_OPERAND,
     AFTER_OPERATOR,
     AFTER_UNARY_OPERATOR,
+    AFTER_FUNC,
     ERROR
 
 };

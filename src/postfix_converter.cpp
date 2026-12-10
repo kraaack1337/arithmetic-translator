@@ -34,10 +34,15 @@ int Postfix_converter::getPriority(TokenType type) const{
 
             return 3;
 
+        
         case TokenType::Pow:
 
             return 4;
         
+        case TokenType::Function:
+
+            return 5;
+
         default: return -1;
     }
 }
@@ -74,7 +79,7 @@ void Postfix_converter::convert(){
         
         else {
             
-            if (token.type == TokenType::UnarMinus or token.type == TokenType::UnarPlus) {
+            if (token.type == TokenType::UnarMinus || token.type == TokenType::UnarPlus || token.type == TokenType::Function) {
 
                 while (!stack.empty() && getPriority(stack.top().type) > getPriority(token.type) &&
                         stack.top().type != TokenType::Pow) { // чтобы 3 ^ -2 ~ 3 2 -u ^

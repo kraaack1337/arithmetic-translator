@@ -5,6 +5,7 @@
 #include <stdexcept>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 const std::unordered_map<std::string, double> Constants = {
@@ -14,6 +15,20 @@ const std::unordered_map<std::string, double> Constants = {
     {"E", std::numbers::e}
 };
 
+const std::unordered_set<std::string> Functions = {
+
+    "sin",
+    "cos",
+    "tan",
+    "sqrt",
+    "ln",
+    "log10",
+    "abs",
+    "exp",
+    "asin",
+    "acos",
+    "atan"
+};
 
 LexAnalysis::LexAnalysis(const std::string& expr) : expression(expr) {
 
@@ -211,11 +226,19 @@ void LexAnalysis::analyze(){
                     status = StatusLexAnalysis::START;
                     
                     auto it = Constants.find(tmp);
-
+                    
+                    auto it1 = Functions.find(tmp);
+                    
                     if (it != Constants.end()) {
 
                         tokens.push_back(Token(TokenType::Const, it->second, tmp, start_pos));
                         
+                    }
+
+                    else if (it1 != Functions.end()) {
+
+                        tokens.push_back(Token(TokenType::Function, tmp, start_pos));
+    
                     }
 
                     else {
