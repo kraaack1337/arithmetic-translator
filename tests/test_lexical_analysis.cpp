@@ -105,7 +105,7 @@ TEST(LexAnalysisTest, ThrowsOnInvalidCharacters) {
     ASSERT_ANY_THROW(LexAnalysis("5,5"));
 }
 
-TEST(LexAnalysisVarsAndConstsTest, RecognizesVariables) {
+TEST(LexAnalysisTest, RecognizesVariables) {
     std::vector<Token> tokens = LexAnalysis("x + y_1 * _alpha2 - PI").getTokens();
 
     ASSERT_EQ(tokens.size(), 7);
@@ -120,8 +120,32 @@ TEST(LexAnalysisVarsAndConstsTest, RecognizesVariables) {
     EXPECT_EQ(tokens[6].name, "PI");
 }
 
-TEST(LexAnalysisVarsAndConstsTest, ThrowsOnInvalidSymbolInIdentifier) {
+TEST(LexAnalysisTest, ThrowsOnInvalidSymbolInIdentifier) {
 
     EXPECT_THROW(LexAnalysis("x.y"), std::runtime_error);
     EXPECT_THROW(LexAnalysis("var@1"), std::runtime_error);
+}
+
+TEST(LexAnalysisTest, RecognizesFunctionsAndDistinguishesVariables) {
+
+    std::vector<Token> tokens = LexAnalysis("sin(x) + cos(pi) - log10(100)").getTokens();
+
+    ASSERT_EQ(tokens.size(), 14);
+
+    EXPECT_EQ(tokens[0].type, TokenType::Function);
+    EXPECT_EQ(tokens[0].name, "sin");
+    EXPECT_EQ(tokens[0].position, 0);
+
+    EXPECT_EQ(tokens[5].type, TokenType::Function);
+    EXPECT_EQ(tokens[5].name, "cos");
+
+    EXPECT_EQ(tokens[10].type, TokenType::Function);
+    EXPECT_EQ(tokens[10].name, "log10");
+
+    
+    std::vector<Token> var_tokens = LexAnalysis("sinx + cos_1 + my_sqrt").getTokens();
+    ASSERT_EQ(var_tokens.size(), 5);
+    EXPECT_EQ(var_tokens[0].type, TokenType::Variable);
+    EXPECT_EQ(var_tokens[2].type, TokenType::Variable);
+    EXPECT_EQ(var_tokens[4].type, TokenType::Variable);
 }

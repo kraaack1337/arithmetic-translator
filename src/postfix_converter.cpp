@@ -34,7 +34,6 @@ int Postfix_converter::getPriority(TokenType type) const{
 
             return 3;
 
-        
         case TokenType::Pow:
 
             return 4;

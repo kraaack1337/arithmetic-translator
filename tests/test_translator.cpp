@@ -77,3 +77,20 @@ TEST(TranslatorTest, AssignmentValidationAndSessionSafety) {
     session.execute("x");
     EXPECT_DOUBLE_EQ(session.getResult(), 10.0);
 }
+
+TEST(TranslatorTest, MathFunctionsInSessionAndValidation) {
+
+    EXPECT_NEAR(Translator::evaluate("sin(pi / 2) + sqrt(9)"), 4.0, 1e-12);
+    EXPECT_THROW(Translator::evaluate("sin = 5"), std::runtime_error);
+    EXPECT_THROW(Translator::evaluate("sqrt = 4"), std::runtime_error);
+
+    Translator session;
+
+    session.execute("alpha = pi / 6");
+    session.execute("s = sin(alpha) ^ 2 + cos(alpha) ^ 2");
+    EXPECT_NEAR(session.getResult(), 1.0, 1e-12);
+
+    EXPECT_THROW(session.execute("s = sqrt(-1)"), std::runtime_error);
+    session.execute("s");
+    EXPECT_NEAR(session.getResult(), 1.0, 1e-12);
+}

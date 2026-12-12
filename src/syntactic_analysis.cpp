@@ -57,10 +57,10 @@ void SynAnalysis::analyze(){
 
             case StatusSynAnalysis::AFTER_OPERAND:
 
-                if (token.type == TokenType::Div ||
+                if (token.type == TokenType::Div   ||
                     token.type == TokenType::Minus ||
-                    token.type == TokenType::Mult ||
-                    token.type == TokenType::Plus ||
+                    token.type == TokenType::Mult  ||
+                    token.type == TokenType::Plus  ||
                     token.type == TokenType::Pow) {
 
                         status = StatusSynAnalysis::AFTER_OPERATOR;
@@ -94,7 +94,6 @@ void SynAnalysis::analyze(){
 
                     status = StatusSynAnalysis::START;
                     paren_count++;
-
                 }
 
                 else if (token.type == TokenType::Plus){ // "op+" , то это унарный плюс

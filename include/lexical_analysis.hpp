@@ -9,7 +9,6 @@ enum class StatusLexAnalysis{
    INT,
    FRAC_START,
    FRAC,
-   VAR,
    IN_WORD,
    ERROR
 };

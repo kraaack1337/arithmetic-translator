@@ -15,7 +15,7 @@ const std::unordered_map<std::string, std::function<double(double)>> MathFunctio
     {"exp",   [](double x) { return std::exp(x); }},
     {"atan",  [](double x) { return std::atan(x); }},
     {"sqrt",  [](double x) {
-        if (x < 0.0) throw std::runtime_error("sqrt domain error");
+        if (x < 0.0) throw std::runtime_error("sqrt domain error"); 
         return std::sqrt(x);
     }},
     {"ln",    [](double x) {
@@ -30,7 +30,7 @@ const std::unordered_map<std::string, std::function<double(double)>> MathFunctio
         if (x < -1.0 || x > 1.0) throw std::runtime_error("asin domain error");
         return std::asin(x);
     }},
-    {"acos",  [](double x) {
+    {"acos", [](double x) {
         if (x < -1.0 || x > 1.0) throw std::runtime_error("acos domain error");
         return std::acos(x);
     }}
@@ -130,7 +130,7 @@ void Evaluator::calculate(){
 
                     break;
 
-                case TokenType::Pow:
+                case TokenType::Pow: 
 
                     tmp = std::pow(first, second);
 

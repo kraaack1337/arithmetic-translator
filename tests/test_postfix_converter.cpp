@@ -1,7 +1,9 @@
 #include <gtest/gtest.h>
+#include <vector>
 #include "lexical_analysis.hpp"
 #include "postfix_converter.hpp"
 #include "syntactic_analysis.hpp"
+#include "token.hpp"
 
 TEST(PostfixConverterTest, SingleNumberAndBasicOperation) {
 
@@ -30,18 +32,34 @@ TEST(PostfixConverterTest, ParenthesesAndNestedExpressions) {
 
 TEST(PostfixConverterTest, UnaryOperators){
 
-        auto tokens = LexAnalysis("4 * 8 - - - 3").getTokens();
-        SynAnalysis syn(tokens);
-        Postfix_converter conv(tokens);
-        const std::vector<Token>& postfix = conv.getPostfix();
+    std::vector<Token> tokens = LexAnalysis("4 * 8 - - - 3").getTokens();
+    SynAnalysis syn(tokens);
+    Postfix_converter conv(tokens);
+    const std::vector<Token>& postfix = conv.getPostfix();
 
-        ASSERT_EQ(postfix.size(), 7);
-        EXPECT_EQ(postfix[0].type, TokenType::Number);    // 4
-        EXPECT_EQ(postfix[1].type, TokenType::Number);    // 8
-        EXPECT_EQ(postfix[2].type, TokenType::Mult);      // *
-        EXPECT_EQ(postfix[3].type, TokenType::Number);    // 3
-        EXPECT_EQ(postfix[4].type, TokenType::UnarMinus); // u-
-        EXPECT_EQ(postfix[5].type, TokenType::UnarMinus); // u-
-        EXPECT_EQ(postfix[6].type, TokenType::Minus);     // -
+    ASSERT_EQ(postfix.size(), 7);
+    EXPECT_EQ(postfix[0].type, TokenType::Number);    // 4
+    EXPECT_EQ(postfix[1].type, TokenType::Number);    // 8
+    EXPECT_EQ(postfix[2].type, TokenType::Mult);      // *
+    EXPECT_EQ(postfix[3].type, TokenType::Number);    // 3
+    EXPECT_EQ(postfix[4].type, TokenType::UnarMinus); // u-
+    EXPECT_EQ(postfix[5].type, TokenType::UnarMinus); // u-
+    EXPECT_EQ(postfix[6].type, TokenType::Minus);     // -
+
+}
+
+TEST(PostfixConverterTest, FunctionsPrecedenceAndNesting) {
+
+    std::vector<Token> tokens = LexAnalysis("sin(x) ^ 2").getTokens();
+    SynAnalysis syn(tokens);
+    Postfix_converter conv(tokens);
+    const std::vector<Token>& postfix = conv.getPostfix();
+
+    ASSERT_EQ(postfix.size(), 4);
+    EXPECT_EQ(postfix[0].type, TokenType::Variable);
+    EXPECT_EQ(postfix[1].type, TokenType::Function);
+    EXPECT_EQ(postfix[1].name, "sin");
+    EXPECT_EQ(postfix[2].type, TokenType::Number);
+    EXPECT_EQ(postfix[3].type, TokenType::Pow);
 
 }

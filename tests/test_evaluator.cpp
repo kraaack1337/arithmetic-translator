@@ -92,3 +92,34 @@ TEST(EvaluatorTest, VariablesAndErrors) {
     EXPECT_THROW(evalExpr("x + 1"), std::runtime_error);
     EXPECT_THROW(evalExpr("x + y", {{"x", 10.0}}), std::runtime_error);
 }
+
+TEST(EvaluatorTest, MathFunctionsAndNesting) {
+
+    EXPECT_NEAR(evalExpr("sin(pi / 2)"), 1.0, 1e-12);
+    EXPECT_NEAR(evalExpr("cos(pi)"), -1.0, 1e-12);
+    EXPECT_NEAR(evalExpr("tan(pi / 4)"), 1.0, 1e-12);
+    EXPECT_NEAR(evalExpr("sqrt(16)"), 4.0, 1e-12);
+    EXPECT_NEAR(evalExpr("ln(e)"), 1.0, 1e-12);
+    EXPECT_NEAR(evalExpr("log10(1000)"), 3.0, 1e-12);
+    EXPECT_NEAR(evalExpr("abs(-5.5)"), 5.5, 1e-12);
+    EXPECT_NEAR(evalExpr("exp(1)"), std::numbers::e, 1e-12);
+    EXPECT_NEAR(evalExpr("asin(1)"), std::numbers::pi / 2.0, 1e-12);
+    EXPECT_NEAR(evalExpr("acos(1)"), 0.0, 1e-12);
+    EXPECT_NEAR(evalExpr("atan(1)"), std::numbers::pi / 4.0, 1e-12);
+
+    // Приоритеты и вложенность
+    EXPECT_NEAR(evalExpr("sin(0.7) ^ 2 + cos(0.7) ^ 2"), 1.0, 1e-12);
+    EXPECT_NEAR(evalExpr("-sin(pi / 6) ^ 2"), -0.25, 1e-12);
+    EXPECT_NEAR(evalExpr("2 ^ -sin(pi / 2)"), 0.5, 1e-12);
+    EXPECT_NEAR(evalExpr("sqrt(abs(-9))"), 3.0, 1e-12);
+}
+
+TEST(EvaluatorTest, MathFunctionsDomainErrors) {
+
+    EXPECT_THROW(evalExpr("sqrt(-1)"), std::runtime_error);
+    EXPECT_THROW(evalExpr("ln(0)"), std::runtime_error);
+    EXPECT_THROW(evalExpr("ln(-2)"), std::runtime_error);
+    EXPECT_THROW(evalExpr("log10(0)"), std::runtime_error);
+    EXPECT_THROW(evalExpr("asin(1.5)"), std::runtime_error);
+    EXPECT_THROW(evalExpr("acos(-1.5)"), std::runtime_error);
+}
