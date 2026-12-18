@@ -15,8 +15,6 @@ src/lexical_analysis.cpp src/postfix_converter.cpp src/syntactic_analysis.cpp)
 
 target_include_directories(Arithmetic-translator-lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -fsanitize=address,undefined -Wall -Wextra -Wpedantic")
-
 target_link_options(Arithmetic-translator-lib PUBLIC -fsanitize=address,undefined)
 
 add_executable(Arithmetic-translator src/main.cpp)
