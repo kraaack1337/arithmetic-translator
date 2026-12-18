@@ -8,7 +8,7 @@
 
 ## Архитектура конвейера
 
-Точка входа трансляции — метод `Translator::execute(const std::string& expr)` (также доступен статический метод `Translator::evaluate` для разового вычисления без сохранения сессии). Входная строка последовательно проходит токенизацию в `LexAnalysis`, проверку режима выражения/присваивания по количеству токенов `=`, синтаксическую валидацию и разметку унарных операторов в `SynAnalysis`, преобразование в ОПЗ в `Postfix_converter` и вычисление в `Evaluator`. При этом `Evaluator` работает с таблицей переменных сессии **только на чтение**, а обновление таблицы (`variables.insert_or_assign`) выполняется самим `Translator::execute` на ветке присваивания (`equals_count == 1`) только после успешного вычисления правой части.
+Точка входа трансляции — метод `Translator::execute(const std::string& expr)` (также доступен статический метод `Translator::evaluate` для разового вычисления без сохранения сессии). Входная строка последовательно проходит токенизацию в `LexAnalysis`, проверку режима выражения/присваивания по количеству токенов `=`, синтаксическую валидацию и разметку унарных операторов в `SynAnalysis`, преобразование в ОПЗ в `Postfix_converter` и вычисление в `Evaluator`. При этом `Evaluator` работает с таблицей переменных сессии только на чтение, а обновление таблицы (`variables.insert_or_assign`) выполняется самим `Translator::execute` на ветке присваивания (`equals_count == 1`) только после успешного вычисления правой части.
 
 ![Архитектура конвейера](docs/architecture.svg)
 
@@ -44,14 +44,14 @@
 
 **Таблица переходов конечного автомата `SynAnalysis`:**
 
-| Состояние | Операнд (`Number` / `Variable` / `Const`) | `+` / `-` | `*` / `/` / `^` | `(` | `)` | `Function` | Иной токен |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`START`** *(начальное)* | `AFTER_OPERAND` | `AFTER_UNARY_OPERATOR` | `ERROR` | `START` | `ERROR` | `AFTER_FUNC` | `ERROR` |
-| **`AFTER_OPERAND`** *(допускающее)* | `ERROR` | `AFTER_OPERATOR` | `AFTER_OPERATOR` | `ERROR` | `AFTER_RPAREN` | `ERROR` | `ERROR` |
-| **`AFTER_RPAREN`** *(допускающее)* | `ERROR` | `AFTER_OPERATOR` | `AFTER_OPERATOR` | `ERROR` | `AFTER_RPAREN` | `ERROR` | `ERROR` |
-| **`AFTER_OPERATOR`** | `AFTER_OPERAND` | `AFTER_UNARY_OPERATOR` | `ERROR` | `START` | `ERROR` | `AFTER_FUNC` | `ERROR` |
-| **`AFTER_UNARY_OPERATOR`** | `AFTER_OPERAND` | `AFTER_UNARY_OPERATOR` | `ERROR` | `START` | `ERROR` | `AFTER_FUNC` | `ERROR` |
-| **`AFTER_FUNC`** | `ERROR` | `ERROR` | `ERROR` | `START` | `ERROR` | `ERROR` | `ERROR` |
+| Состояние | Операнд (`Number` / `Variable` / `Const`) | `+` / `-` | `*` / `/` / `^` | `(` | `)` | `Function` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`START`** *(начальное)* | `AFTER_OPERAND` | `AFTER_UNARY_OPERATOR` | `ERROR` | `START` | `ERROR` | `AFTER_FUNC` |
+| **`AFTER_OPERAND`** *(допускающее)* | `ERROR` | `AFTER_OPERATOR` | `AFTER_OPERATOR` | `ERROR` | `AFTER_RPAREN` | `ERROR` |
+| **`AFTER_RPAREN`** *(допускающее)* | `ERROR` | `AFTER_OPERATOR` | `AFTER_OPERATOR` | `ERROR` | `AFTER_RPAREN` | `ERROR` |
+| **`AFTER_OPERATOR`** | `AFTER_OPERAND` | `AFTER_UNARY_OPERATOR` | `ERROR` | `START` | `ERROR` | `AFTER_FUNC` |
+| **`AFTER_UNARY_OPERATOR`** | `AFTER_OPERAND` | `AFTER_UNARY_OPERATOR` | `ERROR` | `START` | `ERROR` | `AFTER_FUNC` |
+| **`AFTER_FUNC`** | `ERROR` | `ERROR` | `ERROR` | `START` | `ERROR` | `ERROR` |
 
 > **Дополнительные условия автомата:**
 > - **Баланс скобок:** при каждом переходе по `(` счётчик открытых скобок увеличивается на `1`, при переходе по `)` — уменьшается на `1`. Если счётчик становится отрицательным, автомат немедленно переходит в `ERROR`; по завершении ввода требуется равенство счётчика нулю.
